@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Expense Tracker & Financial Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="index.css"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <!-- =========================
+             HEADER
+        ========================== -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>💰 Expense Tracker</h1>
+
+                <p>
+                    Manage your income, expenses and budget
+                </p>
+
+            </div>
+
+            <button
+                id="exportBtn"
+                class="export-btn"
+            >
+                📥 Export CSV
+            </button>
+
+        </header>
+
+
+        <!-- =========================
+             DASHBOARD SUMMARY
+        ========================== -->
+
+        <section class="summary-grid">
+
+            <!-- Total Income -->
+
+            <div class="summary-card income-card">
+
+                <div class="summary-icon">
+                    💵
+                </div>
+
+                <div>
+
+                    <p>Total Income</p>
+
+                    <h2 id="totalIncome">
+                        $0.00
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Total Expenses -->
+
+            <div class="summary-card expense-card">
+
+                <div class="summary-icon">
+                    💸
+                </div>
+
+                <div>
+
+                    <p>Total Expenses</p>
+
+                    <h2 id="totalExpenses">
+                        $0.00
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Balance -->
+
+            <div class="summary-card balance-card">
+
+                <div class="summary-icon">
+                    🏦
+                </div>
+
+                <div>
+
+                    <p>Balance</p>
+
+                    <h2 id="balance">
+                        $0.00
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- Budget -->
+
+            <div class="summary-card budget-card">
+
+                <div class="summary-icon">
+                    🎯
+                </div>
+
+                <div>
+
+                    <p>Monthly Budget</p>
+
+                    <h2 id="monthlyBudget">
+                        $0.00
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             BUDGET SECTION
+        ========================== -->
+
+        <section class="budget-section">
+
+            <div class="section-header">
+
+                <h2>Monthly Budget</h2>
+
+                <button
+                    id="setBudgetBtn"
+                    class="secondary-btn"
+                >
+                    Set Budget
+                </button>
+
+            </div>
+
+
+            <div class="budget-info">
+
+                <div>
+
+                    <span>
+                        Spent:
+                    </span>
+
+                    <strong id="budgetSpent">
+                        $0.00
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <span>
+                        Remaining:
+                    </span>
+
+                    <strong id="budgetRemaining">
+                        $0.00
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-container">
+
+                <div
+                    id="budgetProgress"
+                    class="progress-bar"
+                ></div>
+
+            </div>
+
+            <p
+                id="budgetPercentage"
+                class="budget-percentage"
+            >
+                0% used
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             ADD TRANSACTION
+        ========================== -->
+
+        <section class="form-section">
+
+            <div class="section-header">
+
+                <h2>Add Transaction</h2>
+
+            </div>
+
+
+            <form id="transactionForm">
+
+                <div class="form-grid">
+
+
+                    <!-- Description -->
+
+                    <div class="form-group">
+
+                        <label for="description">
+                            Description
+                        </label>
+
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="e.g. Grocery shopping"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Amount -->
+
+                    <div class="form-group">
+
+                        <label for="amount">
+                            Amount
+                        </label>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="0.00"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Type -->
+
+                    <div class="form-group">
+
+                        <label for="type">
+                            Type
+                        </label>
+
+                        <select id="type">
+
+                            <option value="expense">
+                                Expense
+                            </option>
+
+                            <option value="income">
+                                Income
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Category -->
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Category
+                        </label>
+
+                        <select id="category">
+
+                            <option value="Food">
+                                Food
+                            </option>
+
+                            <option value="Transport">
+                                Transport
+                            </option>
+
+                            <option value="Education">
+                                Education
+                            </option>
+
+                            <option value="Housing">
+                                Housing
+                            </option>
+
+                            <option value="Health">
+                                Health
+                            </option>
+
+                            <option value="Entertainment">
+                                Entertainment
+                            </option>
+
+                            <option value="Shopping">
+                                Shopping
+                            </option>
+
+                            <option value="Utilities">
+                                Utilities
+                            </option>
+
+                            <option value="Salary">
+                                Salary
+                            </option>
+
+                            <option value="Business">
+                                Business
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Date -->
+
+                    <div class="form-group">
+
+                        <label for="date">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Payment Method -->
+
+                    <div class="form-group">
+
+                        <label for="paymentMethod">
+                            Payment Method
+                        </label>
+
+                        <select id="paymentMethod">
+
+                            <option value="Cash">
+                                Cash
+                            </option>
+
+                            <option value="Bank">
+                                Bank
+                            </option>
+
+                            <option value="Mobile Money">
+                                Mobile Money
+                            </option>
+
+                            <option value="Card">
+                                Card
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        id="submitBtn"
+                        class="primary-btn"
+                    >
+                        Add Transaction
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelEditBtn"
+                        class="cancel-btn hidden"
+                    >
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- =========================
+             FILTERS
+        ========================== -->
+
+        <section class="filter-section">
+
+            <div class="section-header">
+
+                <h2>Transactions</h2>
+
+            </div>
+
+
+            <div class="filter-grid">
+
+                <!-- Search -->
+
+                <div class="form-group">
+
+                    <label for="searchInput">
+                        Search
+                    </label>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search transactions..."
+                    >
+
+                </div>
+
+
+                <!-- Type Filter -->
+
+                <div class="form-group">
+
+                    <label for="typeFilter">
+                        Type
+                    </label>
+
+                    <select id="typeFilter">
+
+                        <option value="all">
+                            All
+                        </option>
+
+                        <option value="income">
+                            Income
+                        </option>
+
+                        <option value="expense">
+                            Expense
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Category Filter -->
+
+                <div class="form-group">
+
+                    <label for="categoryFilter">
+                        Category
+                    </label>
+
+                    <select id="categoryFilter">
+
+                        <option value="all">
+                            All Categories
+                        </option>
+
+                        <option value="Food">
+                            Food
+                        </option>
+
+                        <option value="Transport">
+                            Transport
+                        </option>
+
+                        <option value="Education">
+                            Education
+                        </option>
+
+                        <option value="Housing">
+                            Housing
+                        </option>
+
+                        <option value="Health">
+                            Health
+                        </option>
+
+                        <option value="Entertainment">
+                            Entertainment
+                        </option>
+
+                        <option value="Shopping">
+                            Shopping
+                        </option>
+
+                        <option value="Utilities">
+                            Utilities
+                        </option>
+
+                        <option value="Salary">
+                            Salary
+                        </option>
+
+                        <option value="Business">
+                            Business
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Sort -->
+
+                <div class="form-group">
+
+                    <label for="sortFilter">
+                        Sort By
+                    </label>
+
+                    <select id="sortFilter">
+
+                        <option value="newest">
+                            Newest First
+                        </option>
+
+                        <option value="oldest">
+                            Oldest First
+                        </option>
+
+                        <option value="high">
+                            Amount: High to Low
+                        </option>
+
+                        <option value="low">
+                            Amount: Low to High
+                        </option>
+
+                        <option value="az">
+                            Description A-Z
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             TRANSACTION TABLE
+        ========================== -->
+
+        <section class="table-section">
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Description
+                            </th>
+
+                            <th>
+                                Type
+                            </th>
+
+                            <th>
+                                Category
+                            </th>
+
+                            <th>
+                                Amount
+                            </th>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Payment
+                            </th>
+
+                            <th>
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="transactionTable">
+
+                        <!-- JavaScript inserts rows here -->
+
+                    </tbody>
+
+                </table>
+
+
+                <div
+                    id="emptyMessage"
+                    class="empty-message"
+                >
+                    No transactions found.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             ANALYTICS
+        ========================== -->
+
+        <section class="analytics-grid">
+
+
+            <!-- Category Analysis -->
+
+            <div class="analytics-card">
+
+                <h2>
+                    Spending by Category
+                </h2>
+
+                <div id="categoryAnalysis">
+
+                    <!-- JavaScript -->
+
+                </div>
+
+            </div>
+
+
+            <!-- Statistics -->
+
+            <div class="analytics-card">
+
+                <h2>
+                    Financial Statistics
+                </h2>
+
+                <div
+                    id="financialStatistics"
+                    class="statistics"
+                >
+
+                    <!-- JavaScript -->
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             FOOTER
+        ========================== -->
+
+        <footer>
+
+            <p>
+                Expense Tracker & Financial Dashboard
+            </p>
+
+        </footer>
+
+    </div>
+
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>
